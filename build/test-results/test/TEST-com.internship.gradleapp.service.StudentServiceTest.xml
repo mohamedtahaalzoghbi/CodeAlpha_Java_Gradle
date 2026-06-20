@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.internship.gradleapp.service.StudentServiceTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-06-20T13:23:54" hostname="TAHA" time="0.087">
+  <properties/>
+  <testcase name="getAllStudents_Initially_ShouldBeEmpty()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.002"/>
+  <testcase name="addScoreToStudent_ExistingStudent_ShouldReturnTrue()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.002"/>
+  <testcase name="addStudent_ShouldReturnStudentWithId()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.004"/>
+  <testcase name="addStudent_EmptyName_ShouldThrowException()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.013"/>
+  <testcase name="findStudentById_NonExistingId_ShouldReturnNull()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.005"/>
+  <testcase name="addStudent_ShouldIncrementId()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.003"/>
+  <testcase name="getClassSummary_ShouldContainKeyInfo()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.003"/>
+  <testcase name="getClassAverage_WithNoStudents_ShouldReturnZero()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.001"/>
+  <testcase name="getAllStudents_AfterAddingStudents_ShouldReturnAll()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.001"/>
+  <testcase name="getClassAverage_ShouldReturnCorrectAverage()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.003"/>
+  <testcase name="addScoreToStudent_NonExistingStudent_ShouldReturnFalse()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.002"/>
+  <testcase name="addStudent_ShouldTrimWhitespace()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.001"/>
+  <testcase name="findStudentById_ExistingId_ShouldReturnStudent()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.001"/>
+  <testcase name="getGradeDistribution_ShouldReturnCorrectDistribution()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.001"/>
+  <testcase name="getStudentCount_ShouldReturnCorrectCount()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.002"/>
+  <testcase name="addStudent_NullName_ShouldThrowException()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.002"/>
+  <testcase name="getAllStudents_ShouldReturnDefensiveCopy()" classname="com.internship.gradleapp.service.StudentServiceTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Main-Class: com.internship.gradleapp.App
+Implementation-Title: Student Grade Manager
+Implementation-Version: 1.0.0
+

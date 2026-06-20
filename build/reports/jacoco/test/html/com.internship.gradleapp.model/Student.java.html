@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Student.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">student-grade-manager</a> &gt; <a href="index.source.html" class="el_package">com.internship.gradleapp.model</a> &gt; <span class="el_source">Student.java</span></div><h1>Student.java</h1><pre class="source lang-java linenums">package com.internship.gradleapp.model;
+
+import java.util.Arrays;
+
+public class Student {
+    private final int id;
+    private final String name;
+    private double[] scores;
+    private int scoreCount;
+
+    private static final int MAX_SCORES = 10;
+
+<span class="fc" id="L13">    public Student(int id, String name) {</span>
+<span class="fc" id="L14">        this.id = id;</span>
+<span class="fc" id="L15">        this.name = name;</span>
+<span class="fc" id="L16">        this.scores = new double[MAX_SCORES];</span>
+<span class="fc" id="L17">        this.scoreCount = 0;</span>
+<span class="fc" id="L18">    }</span>
+
+    public int getId() {
+<span class="fc" id="L21">        return id;</span>
+    }
+
+    public String getName() {
+<span class="fc" id="L25">        return name;</span>
+    }
+
+    public double[] getScores() {
+<span class="fc" id="L29">        return Arrays.copyOf(scores, scoreCount);</span>
+    }
+
+    public int getScoreCount() {
+<span class="fc" id="L33">        return scoreCount;</span>
+    }
+
+    public void addScore(double score) {
+<span class="fc bfc" id="L37" title="All 4 branches covered.">        if (score &lt; 0 || score &gt; 100) {</span>
+<span class="fc" id="L38">            throw new IllegalArgumentException(&quot;Score must be between 0 and 100&quot;);</span>
+        }
+<span class="pc bpc" id="L40" title="1 of 2 branches missed.">        if (scoreCount &gt;= MAX_SCORES) {</span>
+<span class="nc" id="L41">            throw new IllegalStateException(&quot;Maximum of &quot; + MAX_SCORES + &quot; scores allowed&quot;);</span>
+        }
+<span class="fc" id="L43">        scores[scoreCount++] = score;</span>
+<span class="fc" id="L44">    }</span>
+
+    public double getTotalScore() {
+<span class="fc" id="L47">        double total = 0;</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        for (int i = 0; i &lt; scoreCount; i++) {</span>
+<span class="fc" id="L49">            total += scores[i];</span>
+        }
+<span class="fc" id="L51">        return total;</span>
+    }
+
+    public double getAverageScore() {
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (scoreCount == 0) {</span>
+<span class="fc" id="L56">            return 0.0;</span>
+        }
+<span class="fc" id="L58">        return getTotalScore() / scoreCount;</span>
+    }
+
+    public String getGrade() {
+<span class="fc" id="L62">        return GradeCalculator.calculateGrade(getAverageScore());</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="fc" id="L67">        return String.format(&quot;| %-4d | %-20s | %-8.2f | %-6s |&quot;,</span>
+<span class="fc" id="L68">                id, name, getAverageScore(), getGrade());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

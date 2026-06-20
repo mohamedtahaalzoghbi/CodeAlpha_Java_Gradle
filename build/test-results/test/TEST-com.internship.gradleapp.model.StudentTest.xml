@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.internship.gradleapp.model.StudentTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-06-20T13:23:54" hostname="TAHA" time="0.141">
+  <properties/>
+  <testcase name="getAverageScore_ShouldReturnCorrectAverage()" classname="com.internship.gradleapp.model.StudentTest" time="0.007"/>
+  <testcase name="addScore_NegativeScore_ShouldThrowException()" classname="com.internship.gradleapp.model.StudentTest" time="0.008"/>
+  <testcase name="addScore_ScoreAbove100_ShouldThrowException()" classname="com.internship.gradleapp.model.StudentTest" time="0.004"/>
+  <testcase name="getTotalScore_WithNoScores_ShouldReturnZero()" classname="com.internship.gradleapp.model.StudentTest" time="0.002"/>
+  <testcase name="getAverageScore_WithNoScores_ShouldReturnZero()" classname="com.internship.gradleapp.model.StudentTest" time="0.013"/>
+  <testcase name="toString_ShouldReturnFormattedString()" classname="com.internship.gradleapp.model.StudentTest" time="0.03"/>
+  <testcase name="addScore_ShouldStoreScore()" classname="com.internship.gradleapp.model.StudentTest" time="0.007"/>
+  <testcase name="getTotalScore_ShouldReturnCorrectSum()" classname="com.internship.gradleapp.model.StudentTest" time="0.003"/>
+  <testcase name="getGrade_ShouldDelegateToGradeCalculator()" classname="com.internship.gradleapp.model.StudentTest" time="0.003"/>
+  <testcase name="addScore_ShouldStoreMultipleScores()" classname="com.internship.gradleapp.model.StudentTest" time="0.008"/>
+  <testcase name="constructor_ShouldInitializeCorrectly()" classname="com.internship.gradleapp.model.StudentTest" time="0.003"/>
+  <testcase name="addScore_ShouldIncreaseScoreCount()" classname="com.internship.gradleapp.model.StudentTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.internship.gradleapp.model.GradeCalculatorTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-06-20T13:23:53" hostname="TAHA" time="0.15">
+  <properties/>
+  <testcase name="getGradeRemarks_ShouldReturnCorrectRemarks()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.008"/>
+  <testcase name="calculateGrade_NegativeAverage_ShouldThrowException()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.012"/>
+  <testcase name="calculateGrade_AverageBelow60_ShouldReturnF()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.004"/>
+  <testcase name="calculateGrade_Average80To89_ShouldReturnB()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.007"/>
+  <testcase name="getGradePoint_InvalidGrade_ShouldThrowException()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.014"/>
+  <testcase name="getGradePoint_ShouldReturnCorrectPoints()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.007"/>
+  <testcase name="calculateGrade_Average70To79_ShouldReturnC()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.004"/>
+  <testcase name="isPassing_GradeF_ShouldReturnFalse()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.011"/>
+  <testcase name="calculateGrade_Average60To69_ShouldReturnD()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.007"/>
+  <testcase name="isPassing_GradesAtoD_ShouldReturnTrue()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.005"/>
+  <testcase name="calculateGrade_AverageAbove100_ShouldThrowException()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.003"/>
+  <testcase name="calculateGrade_Average90OrMore_ShouldReturnA()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.013"/>
+  <testcase name="getGradePoint_LowercaseGrade_ShouldWork()" classname="com.internship.gradleapp.model.GradeCalculatorTest" time="0.019"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

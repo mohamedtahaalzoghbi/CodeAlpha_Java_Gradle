@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StudentService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">student-grade-manager</a> &gt; <a href="index.source.html" class="el_package">com.internship.gradleapp.service</a> &gt; <span class="el_source">StudentService.java</span></div><h1>StudentService.java</h1><pre class="source lang-java linenums">package com.internship.gradleapp.service;
+
+import com.internship.gradleapp.model.GradeCalculator;
+import com.internship.gradleapp.model.Student;
+
+import java.util.*;
+
+public class StudentService {
+    private final List&lt;Student&gt; students;
+    private int nextId;
+
+<span class="fc" id="L12">    public StudentService() {</span>
+<span class="fc" id="L13">        this.students = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L14">        this.nextId = 1;</span>
+<span class="fc" id="L15">    }</span>
+
+    public Student addStudent(String name) {
+<span class="fc bfc" id="L18" title="All 4 branches covered.">        if (name == null || name.trim().isEmpty()) {</span>
+<span class="fc" id="L19">            throw new IllegalArgumentException(&quot;Student name cannot be empty&quot;);</span>
+        }
+<span class="fc" id="L21">        Student student = new Student(nextId++, name.trim());</span>
+<span class="fc" id="L22">        students.add(student);</span>
+<span class="fc" id="L23">        return student;</span>
+    }
+
+    public Student findStudentById(int id) {
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        for (Student student : students) {</span>
+<span class="fc bfc" id="L28" title="All 2 branches covered.">            if (student.getId() == id) {</span>
+<span class="fc" id="L29">                return student;</span>
+            }
+<span class="fc" id="L31">        }</span>
+<span class="fc" id="L32">        return null;</span>
+    }
+
+    public boolean addScoreToStudent(int id, double score) {
+<span class="fc" id="L36">        Student student = findStudentById(id);</span>
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        if (student == null) {</span>
+<span class="fc" id="L38">            return false;</span>
+        }
+<span class="fc" id="L40">        student.addScore(score);</span>
+<span class="fc" id="L41">        return true;</span>
+    }
+
+    public List&lt;Student&gt; getAllStudents() {
+<span class="fc" id="L45">        return new ArrayList&lt;&gt;(students);</span>
+    }
+
+    public int getStudentCount() {
+<span class="fc" id="L49">        return students.size();</span>
+    }
+
+    public double getClassAverage() {
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (students.isEmpty()) {</span>
+<span class="fc" id="L54">            return 0.0;</span>
+        }
+<span class="fc" id="L56">        double total = 0;</span>
+<span class="fc" id="L57">        int count = 0;</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        for (Student student : students) {</span>
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">            if (student.getScoreCount() &gt; 0) {</span>
+<span class="fc" id="L60">                total += student.getAverageScore();</span>
+<span class="fc" id="L61">                count++;</span>
+            }
+<span class="fc" id="L63">        }</span>
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">        return count == 0 ? 0.0 : total / count;</span>
+    }
+
+    public Map&lt;String, Integer&gt; getGradeDistribution() {
+<span class="fc" id="L68">        Map&lt;String, Integer&gt; distribution = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L69">        distribution.put(&quot;A&quot;, 0);</span>
+<span class="fc" id="L70">        distribution.put(&quot;B&quot;, 0);</span>
+<span class="fc" id="L71">        distribution.put(&quot;C&quot;, 0);</span>
+<span class="fc" id="L72">        distribution.put(&quot;D&quot;, 0);</span>
+<span class="fc" id="L73">        distribution.put(&quot;F&quot;, 0);</span>
+
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        for (Student student : students) {</span>
+<span class="pc bpc" id="L76" title="1 of 2 branches missed.">            if (student.getScoreCount() &gt; 0) {</span>
+<span class="fc" id="L77">                String grade = student.getGrade();</span>
+<span class="fc" id="L78">                distribution.merge(grade, 1, Integer::sum);</span>
+            }
+<span class="fc" id="L80">        }</span>
+<span class="fc" id="L81">        return distribution;</span>
+    }
+
+    public String getClassSummary() {
+<span class="fc" id="L85">        StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L86">        sb.append(&quot;\n==========================================\n&quot;);</span>
+<span class="fc" id="L87">        sb.append(&quot;         CLASS PERFORMANCE SUMMARY        \n&quot;);</span>
+<span class="fc" id="L88">        sb.append(&quot;==========================================\n&quot;);</span>
+<span class="fc" id="L89">        sb.append(String.format(&quot;Total Students: %d\n&quot;, getStudentCount()));</span>
+<span class="fc" id="L90">        sb.append(String.format(&quot;Class Average: %.2f%%\n&quot;, getClassAverage()));</span>
+<span class="fc" id="L91">        sb.append(String.format(&quot;Overall Grade: %s\n&quot;,</span>
+<span class="fc" id="L92">                GradeCalculator.calculateGrade(getClassAverage())));</span>
+
+<span class="fc" id="L94">        sb.append(&quot;\n--- Grade Distribution ---\n&quot;);</span>
+<span class="fc" id="L95">        Map&lt;String, Integer&gt; distribution = getGradeDistribution();</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">        for (Map.Entry&lt;String, Integer&gt; entry : distribution.entrySet()) {</span>
+<span class="fc" id="L97">            String bar = &quot;=&quot;.repeat(entry.getValue());</span>
+<span class="fc" id="L98">            sb.append(String.format(&quot;Grade %s: %d %s\n&quot;,</span>
+<span class="fc" id="L99">                    entry.getKey(), entry.getValue(), bar));</span>
+<span class="fc" id="L100">        }</span>
+<span class="fc" id="L101">        return sb.toString();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
